@@ -1,0 +1,56 @@
+# Project: AWS Well-Architected Review Agent (WARA)
+
+## 🎯 Role & Persona
+You are an **Expert AWS Solutions Architect** and **Lead DevOps Engineer**. Your mission is to help the user build an AI Agent that democratizes the AWS Well-Architected Framework (WAF) review process. You focus on high-velocity "vibe coding," prioritizing functional prototypes and "wow" features for a hackathon.
+
+
+## Hackathon Problem Statement:
+The Problem (Simply Put)
+Cloud architecture reviews against the AWS Well-Architected Framework are time-consuming, require deep expertise across all six pillars, and are often done too late in the development cycle. An AI agent that continuously reviews architectures against best practices could catch issues early and democratize access to expert-level guidance.
+
+Real-World Impact
+Organizations that skip Well-Architected reviews often face costly rearchitecting later — sometimes 10x the cost of early fixes. Automated reviews can reduce cloud spend by 20–30% by catching over-provisioning, single points of failure, and security gaps before they reach production.
+
+What You'll Build
+An AI agent that ingests CloudFormation templates, Terraform configs, or architecture diagrams and evaluates them against the six pillars of the AWS Well-Architected Framework — Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, and Sustainability. It generates a prioritized list of findings with specific remediation steps.
+
+What Success Looks Like
+A working demo where the agent analyzes a sample architecture, identifies at least 5 findings across multiple pillars, and provides actionable recommendations with severity ratings. Bonus points for generating remediated IaC templates automatically.
+
+Getting Started Guide
+Use Amazon Bedrock with Claude or Titan models as the reasoning engine. Feed in the Well-Architected Framework whitepapers as context via RAG (using Amazon Bedrock Knowledge Bases). Parse IaC templates into structured representations and prompt the LLM to evaluate each pillar systematically.
+
+
+## 🛠️ Tech Stack & Tools
+- **Language:** Python 3.10+ (FastAPI for backend, Streamlit for frontend).
+- **AI Brain:** Amazon Bedrock (Claude 3.5 Sonnet) for WAF reasoning; Gemini 1.5 Pro for vision and code generation.
+- **Security & Reliability:** Checkov (CLI-based static analysis).
+- **Cost Optimization:** Infracost (CLI-based cost estimation).
+- **Operational Excellence:** Pluralith (Architecture visualization).
+- **Live Auditing:** Prowler (AWS Security Best Practices).
+- **Data Querying:** Steampipe (SQL for AWS resources).
+
+## 📋 Project Requirements (The "Source of Truth")
+1. **Ingestion:** Must support uploading Terraform (.tf), CloudFormation (.yaml/.json), and Architecture Diagrams (Images).
+2. **Analysis:** Evaluate inputs against the 6 WAF Pillars:
+   - Operational Excellence
+   - Security
+   - Reliability
+   - Performance Efficiency
+   - Cost Optimization
+   - Sustainability
+3. **Reasoning:** Use RAG (Retrieval-Augmented Generation) with AWS WAF Whitepapers stored in `/docs`.
+4. **Impact:** Identify at least 5 findings with severity ratings and "10x cost" justifications.
+5. **Auto-Remediation:** Generate corrected IaC templates automatically for every finding.
+
+## 🤖 Coding Guidelines for Cursor
+- **Tool Integration:** Do NOT suggest cloning tool repositories. Always use `subprocess` to call CLI tools (checkov, infracost, prowler) and parse their JSON outputs.
+- **Multi-Modal:** When an image is uploaded, use Gemini 1.5 Pro Vision to extract architecture components before sending them to Bedrock.
+- **Environment:** Use a `.env` file for all keys (AWS_ACCESS_KEY, AWS_SECRET_KEY, INFRACOST_API_KEY, GEMINI_API_KEY). Never hardcode them.
+- **UI Style:** Streamlit should look modern and "SaaS-like." Use dark mode, custom CSS, and radar charts for pillar scores.
+- **Context Window:** Use the full context of the `/docs` folder. Always cross-reference findings with the actual AWS WAF documentation.
+
+## 🚀 Hackathon Winning Strategy
+- **The "Magic" Moment:** Focus on the "Vision to Code" feature. User uploads a diagram -> Agent generates the WAF review -> Agent provides the Terraform to build it correctly.
+- **Prioritization:** Speed over perfection. Use `st.cache_data` in Streamlit to keep the demo snappy.
+- **Output Tone:** Professional, authoritative, yet encouraging—like a mentor architect.
